@@ -1,4 +1,5 @@
 const { Telegraf } = require("telegraf");
+const http = require("http");
 
 const token = process.env.BOT_TOKEN;
 
@@ -12,7 +13,6 @@ bot.start((ctx) => {
   ctx.reply(
     "Assalomu alaykum! 🛒\n\n" +
     "MISHA MARKET onlayn supermarketiga xush kelibsiz! 💚\n\n" +
-    "Bizda ichimliklar, shirinliklar va oziq-ovqat mahsulotlari bo‘ladi.\n\n" +
     "Tez orada buyurtma berishingiz mumkin!"
   );
 });
@@ -21,6 +21,15 @@ bot.help((ctx) => {
   ctx.reply("MISHA MARKET yordam xizmati. 💚");
 });
 
-bot.launch();
+const server = http.createServer((req, res) => {
+  res.writeHead(200);
+  res.end("MISHA MARKET ishlayapti!");
+});
 
-console.log("MISHA MARKET bot ishga tushdi!");
+const port = process.env.PORT || 3000;
+
+server.listen(port, () => {
+  console.log("Server ishga tushdi!");
+});
+
+bot.launch();
